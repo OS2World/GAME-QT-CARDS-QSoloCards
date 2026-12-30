@@ -18,8 +18,8 @@
 
 #include "VCardStack.h"
 #include "CardPixmaps.h"
-#include <QtGui/QPainter>
-#include <QtGui/QGraphicsScene>
+#include <QPainter>
+#include <QGraphicsScene>
 
 #include <iostream>
 

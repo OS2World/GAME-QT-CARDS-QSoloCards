@@ -27,8 +27,8 @@
 #include <vector>
 
 #include <QtCore/QTimer>
-#include <QtGui/QGraphicsPixmapItem>
-#include <QtGui/QGraphicsItemAnimation>
+#include <QGraphicsPixmapItem>
+#include <QGraphicsItemAnimation>
 
 // DealItems can be used to define the cards that will be dealt to a stack.
 // The DealItem can then be added to the DealItemVector which is the overall

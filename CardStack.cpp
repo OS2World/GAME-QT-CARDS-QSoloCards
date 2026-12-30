@@ -17,12 +17,12 @@
 */
 
 #include "CardStack.h"
-#include <QtGui/QPainter>
+#include <QPainter>
 #include <QtCore/QTimer>
-#include <QtGui/QCursor>
-#include <QtGui/QGraphicsSceneHoverEvent>
-#include <QtGui/QGraphicsSceneMouseEvent>
-#include <QtGui/QApplication>
+#include <QCursor>
+#include <QGraphicsSceneHoverEvent>
+#include <QGraphicsSceneMouseEvent>
+#include <QApplication>
 #include "CardPixmaps.h"
 #include "CardAnimationLock.h"
 

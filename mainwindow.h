@@ -19,12 +19,12 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QtGui/QMainWindow>
-#include <QtGui/QMenuBar>
-#include <QtGui/QMenu>
+#include <QMainWindow>
+#include <QMenuBar>
+#include <QMenu>
 #include <QtCore/QSettings>
-#include <QtGui/QStatusBar>
-#include <QtGui/QLabel>
+#include <QStatusBar>
+#include <QLabel>
 #include <QtCore/QPointer>
 
 #include "GameBoard.h"

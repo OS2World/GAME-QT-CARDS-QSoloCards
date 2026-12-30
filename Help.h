@@ -19,9 +19,9 @@
 #ifndef HELP_H
 #define HELP_H
 
-#include <QtGui/QDialog>
+#include <QDialog>
 #include <QtCore/QString>
-#include <QtGui/QTextBrowser>
+#include <QTextBrowser>
 
 class Help: public QDialog
 {

@@ -17,11 +17,11 @@
 */
 
 #include "About.h"
-#include <QtGui/QHBoxLayout>
-#include <QtGui/QVBoxLayout>
-#include <QtGui/QPixmap>
-#include <QtGui/QLabel>
-#include <QtGui/QDialogButtonBox>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QPixmap>
+#include <QLabel>
+#include <QDialogButtonBox>
 ////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////
 About::About(QWidget * pParent)

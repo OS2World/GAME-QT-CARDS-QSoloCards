@@ -21,7 +21,7 @@
 
 #include "PlayingCard.h"
 #include <QtSvg/QSvgRenderer>
-#include <QtGui/QPixmap>
+#include <QPixmap>
 #include <map>
 #include <string>
 

@@ -17,11 +17,11 @@
 */
 
 #include "GameBoard.h"
-#include <QtGui/QImage>
+#include <QImage>
 #include "CardPixmaps.h"
-#include <QtGui/QResizeEvent>
-#include <QtGui/QCursor>
-#include <QtGui/QMessageBox>
+#include <QResizeEvent>
+#include <QCursor>
+#include <QMessageBox>
 
 #include "CardAnimationLock.h"
 

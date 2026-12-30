@@ -20,7 +20,7 @@
 #define GAMEMGR_H
 
 #include "GameBoard.h"
-#include <QtGui/QMenu>
+#include <QMenu>
 #include <QtCore/QStringList>
 
 class GameMgr

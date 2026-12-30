@@ -24,9 +24,9 @@
 
 #include <QtCore/QObject>
 #include <QtCore/QTimeLine>
-#include <QtGui/QGraphicsItemAnimation>
-#include <QtGui/QGraphicsPixmapItem>
-#include <QtGui/QPixmap>
+#include <QGraphicsItemAnimation>
+#include <QGraphicsPixmapItem>
+#include <QPixmap>
 
 class StackToStackFlipAni: public QObject
 {

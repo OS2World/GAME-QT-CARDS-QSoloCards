@@ -17,8 +17,8 @@
 */
 
 #include "CardPixmaps.h"
-#include <QtGui/QPainter>
-#include <QtGui/QImage>
+#include <QPainter>
+#include <QImage>
 
 const qreal CardPixmaps::CardWidthToHeight=.66;
 const QString CardPixmaps::EmptyStackName("empty");

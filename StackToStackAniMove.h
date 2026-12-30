@@ -25,8 +25,8 @@
 #include <QtCore/QObject>
 #include <QtCore/QTimeLine>
 #include <QtCore/QTimer>
-#include <QtGui/QGraphicsItemAnimation>
-#include <QtGui/QGraphicsPixmapItem>
+#include <QGraphicsItemAnimation>
+#include <QGraphicsPixmapItem>
 
 /*
   StackToStackAniMove is just for moving one set of cards to another stack.  Normal usage is

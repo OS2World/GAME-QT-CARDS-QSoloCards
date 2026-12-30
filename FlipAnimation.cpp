@@ -20,7 +20,7 @@
 #include "CardStack.h"
 #include "CardAnimationLock.h"
 
-#include <QtGui/QGraphicsScene>
+#include <QGraphicsScene>
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////

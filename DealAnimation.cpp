@@ -20,8 +20,8 @@
 #include "CardAnimationLock.h"
 
 
-#include <QtGui/QPixmap>
-#include <QtGui/QGraphicsScene>
+#include <QPixmap>
+#include <QGraphicsScene>
 #include <QtCore/QTimeLine>
 #include <QtCore/QTimer>
 

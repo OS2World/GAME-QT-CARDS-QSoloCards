@@ -18,11 +18,11 @@
 
 #include "mainwindow.h"
 
-#include <QtGui/QApplication>
-#include <QtGui/QDesktopWidget>
-#include <QtGui/QMenu>
-#include <QtGui/QAction>
-#include <QtGui/QMessageBox>
+#include <QApplication>
+#include <QScreen>
+#include <QMenu>
+#include <QAction>
+#include <QMessageBox>
 #include <QtCore/QTimer>
 
 #include "CardAnimationLock.h"
@@ -60,7 +60,7 @@ MainWindow::MainWindow(QWidget *parent)
       m_firstShow(false)
 {
     // make the window a nice size and make sure it is on the screen
-    QSize deskSize(QApplication::desktop()->size());
+    QSize deskSize(QApplication::primaryScreen()->size());
 
     unsigned int width=MaxWidth<(unsigned int)deskSize.width()?MaxWidth:deskSize.width()-100;
     unsigned int height=MaxHeight<(unsigned int)deskSize.height()?MaxHeight:deskSize.height()-100;

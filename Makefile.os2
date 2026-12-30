@@ -1,0 +1,201 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG -DVER_MAJ=0 -DVER_MIN=99 -DVER_PAT=1 \
+           -I. -I$(QT)/include -I$(QT)/include/QtSvg -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Svg_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj mainwindow.obj PlayingCard.obj CardDeck.obj CardPixmaps.obj CardStack.obj DragCardStack.obj VCardStack.obj CardAnimationLock.obj StackToStackAniMove.obj DealAnimation.obj FlipAnimation.obj StackToStackFlipAni.obj GameBoard.obj CardMoveRecord.obj About.obj Help.obj GameMgr.obj SpiderBoard.obj SpiderHomeStack.obj SpiderStack.obj KlondikeStack.obj KlondikeFlipStack.obj KlondikeHomeStack.obj KlondikeBoard.obj FreeCellBoard.obj FreeCellDeck.obj FreeCellStack.obj FreeCellHome.obj FreeCellFree.obj Spider3DeckBoard.obj SpideretteBoard.obj YukonBoard.obj moc_mainwindow.obj moc_CardStack.obj moc_DragCardStack.obj moc_VCardStack.obj moc_CardAnimationLock.obj moc_StackToStackAniMove.obj moc_DealAnimation.obj moc_FlipAnimation.obj moc_StackToStackFlipAni.obj moc_GameBoard.obj moc_About.obj moc_Help.obj moc_SpiderBoard.obj moc_SpiderStack.obj moc_KlondikeStack.obj moc_KlondikeFlipStack.obj moc_KlondikeHomeStack.obj moc_KlondikeBoard.obj moc_FreeCellBoard.obj moc_FreeCellDeck.obj moc_FreeCellStack.obj moc_FreeCellHome.obj moc_FreeCellFree.obj moc_Spider3DeckBoard.obj moc_SpideretteBoard.obj moc_YukonBoard.obj qrc_QSoloCards.obj
+
+qsolocards.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	@true
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: main.cpp 
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+mainwindow.obj: mainwindow.cpp 
+	g++ $(CXXFLAGS) -c -o $@ mainwindow.cpp
+
+PlayingCard.obj: PlayingCard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ PlayingCard.cpp
+
+CardDeck.obj: CardDeck.cpp 
+	g++ $(CXXFLAGS) -c -o $@ CardDeck.cpp
+
+CardPixmaps.obj: CardPixmaps.cpp 
+	g++ $(CXXFLAGS) -c -o $@ CardPixmaps.cpp
+
+CardStack.obj: CardStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ CardStack.cpp
+
+DragCardStack.obj: DragCardStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ DragCardStack.cpp
+
+VCardStack.obj: VCardStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ VCardStack.cpp
+
+CardAnimationLock.obj: CardAnimationLock.cpp 
+	g++ $(CXXFLAGS) -c -o $@ CardAnimationLock.cpp
+
+StackToStackAniMove.obj: StackToStackAniMove.cpp 
+	g++ $(CXXFLAGS) -c -o $@ StackToStackAniMove.cpp
+
+DealAnimation.obj: DealAnimation.cpp 
+	g++ $(CXXFLAGS) -c -o $@ DealAnimation.cpp
+
+FlipAnimation.obj: FlipAnimation.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FlipAnimation.cpp
+
+StackToStackFlipAni.obj: StackToStackFlipAni.cpp 
+	g++ $(CXXFLAGS) -c -o $@ StackToStackFlipAni.cpp
+
+GameBoard.obj: GameBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ GameBoard.cpp
+
+CardMoveRecord.obj: CardMoveRecord.cpp 
+	g++ $(CXXFLAGS) -c -o $@ CardMoveRecord.cpp
+
+About.obj: About.cpp 
+	g++ $(CXXFLAGS) -c -o $@ About.cpp
+
+Help.obj: Help.cpp 
+	g++ $(CXXFLAGS) -c -o $@ Help.cpp
+
+GameMgr.obj: GameMgr.cpp 
+	g++ $(CXXFLAGS) -c -o $@ GameMgr.cpp
+
+SpiderBoard.obj: SpiderBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ SpiderBoard.cpp
+
+SpiderHomeStack.obj: SpiderHomeStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ SpiderHomeStack.cpp
+
+SpiderStack.obj: SpiderStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ SpiderStack.cpp
+
+KlondikeStack.obj: KlondikeStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ KlondikeStack.cpp
+
+KlondikeFlipStack.obj: KlondikeFlipStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ KlondikeFlipStack.cpp
+
+KlondikeHomeStack.obj: KlondikeHomeStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ KlondikeHomeStack.cpp
+
+KlondikeBoard.obj: KlondikeBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ KlondikeBoard.cpp
+
+FreeCellBoard.obj: FreeCellBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FreeCellBoard.cpp
+
+FreeCellDeck.obj: FreeCellDeck.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FreeCellDeck.cpp
+
+FreeCellStack.obj: FreeCellStack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FreeCellStack.cpp
+
+FreeCellHome.obj: FreeCellHome.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FreeCellHome.cpp
+
+FreeCellFree.obj: FreeCellFree.cpp 
+	g++ $(CXXFLAGS) -c -o $@ FreeCellFree.cpp
+
+Spider3DeckBoard.obj: Spider3DeckBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ Spider3DeckBoard.cpp
+
+SpideretteBoard.obj: SpideretteBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ SpideretteBoard.cpp
+
+YukonBoard.obj: YukonBoard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ YukonBoard.cpp
+
+moc_mainwindow.cpp: mainwindow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_CardStack.cpp: CardStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_DragCardStack.cpp: DragCardStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_VCardStack.cpp: VCardStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_CardAnimationLock.cpp: CardAnimationLock.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_StackToStackAniMove.cpp: StackToStackAniMove.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_DealAnimation.cpp: DealAnimation.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FlipAnimation.cpp: FlipAnimation.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_StackToStackFlipAni.cpp: StackToStackFlipAni.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_GameBoard.cpp: GameBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_About.cpp: About.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Help.cpp: Help.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_SpiderBoard.cpp: SpiderBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_SpiderStack.cpp: SpiderStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_KlondikeStack.cpp: KlondikeStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_KlondikeFlipStack.cpp: KlondikeFlipStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_KlondikeHomeStack.cpp: KlondikeHomeStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_KlondikeBoard.cpp: KlondikeBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FreeCellBoard.cpp: FreeCellBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FreeCellDeck.cpp: FreeCellDeck.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FreeCellStack.cpp: FreeCellStack.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FreeCellHome.cpp: FreeCellHome.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_FreeCellFree.cpp: FreeCellFree.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Spider3DeckBoard.cpp: Spider3DeckBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_SpideretteBoard.cpp: SpideretteBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_YukonBoard.cpp: YukonBoard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+qrc_QSoloCards.cpp: QSoloCards.qrc qm
+	$(QT)/bin/rcc.exe -name QSoloCards QSoloCards.qrc -o $@

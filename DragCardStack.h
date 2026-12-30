@@ -19,7 +19,7 @@
 #define __DRAGCARDSTACK_H__
 
 #include <QtCore/QObject>
-#include <QtGui/QGraphicsPixmapItem>
+#include <QGraphicsPixmapItem>
 #include "CardDeck.h"
 #include "CardMoveRecord.h"
 

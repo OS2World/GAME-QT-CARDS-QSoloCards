@@ -17,10 +17,10 @@
 */
 
 #include "SpiderBoard.h"
-#include <QtGui/QMessageBox>
-#include <QtGui/QAction>
-#include <QtGui/QActionGroup>
-#include <QtGui/QResizeEvent>
+#include <QMessageBox>
+#include <QAction>
+#include <QActionGroup>
+#include <QResizeEvent>
 #include <QtCore/QDateTime>
 
 #include "CardPixmaps.h"
@@ -71,8 +71,8 @@ bool SpiderBoard::getHint(CardStack * & pSrcWidget,
     bool newMoveFound=false;
     int j;
 
-    qsrand(QDateTime::currentDateTime().toTime_t());
-    bool fromZero=((0==qrand()%2 ^ 1==qrand()%3)?true:false); // this introduces some randomness by selecting whether we are going
+    srand(QDateTime::currentDateTime().toSecsSinceEpoch());
+    bool fromZero=((0==rand()%2 ^ 1==rand()%3)?true:false); // this introduces some randomness by selecting whether we are going
                                                               // to go through the stacks forward or backwards.
 
 
@@ -81,7 +81,7 @@ bool SpiderBoard::getHint(CardStack * & pSrcWidget,
     {
         PlayingCardVector cardVector;
         unsigned int currSrcStackIndex;
-	bool fromZeroInner=((0==qrand()%2 ^ 1==qrand()%3)?true:false); // this introduces some randomness by selecting whether we are going
+	bool fromZeroInner=((0==rand()%2 ^ 1==rand()%3)?true:false); // this introduces some randomness by selecting whether we are going
 	                                                               // to go through the stacks forward or backwards.
 	int i;
 

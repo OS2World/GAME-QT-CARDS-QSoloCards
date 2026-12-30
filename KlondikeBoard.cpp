@@ -16,8 +16,9 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include <QActionGroup>
 #include "KlondikeBoard.h"
-#include <QtGui/QMessageBox>
+#include <QMessageBox>
 
 #include "CardDeck.h"
 #include "CardPixmaps.h"

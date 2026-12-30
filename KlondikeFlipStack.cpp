@@ -19,8 +19,8 @@
 #include "KlondikeFlipStack.h"
 #include "CardPixmaps.h"
 
-#include <QtGui/QPainter>
-#include <QtGui/QPixmap>
+#include <QPainter>
+#include <QPixmap>
 
 const qreal KlondikeFlipStack::ExposedPrecent=.18;
 

@@ -86,12 +86,12 @@ void CardDeck::shuffle()
         this->m_shuffledCardVector.clear();
     }
 
-    qsrand(QDateTime::currentDateTime().toTime_t());
+    srand(QDateTime::currentDateTime().toSecsSinceEpoch());
 
 
     while(cardVector.size()>0)
     {
-        unsigned int index=qrand()%cardVector.size();
+        unsigned int index=rand()%cardVector.size();
 
         // make sure our random number is not off the end of the vector
         if (index>=cardVector.size())

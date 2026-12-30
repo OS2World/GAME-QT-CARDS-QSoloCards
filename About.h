@@ -18,7 +18,7 @@
 
 #ifndef ABOUT_H
 #define ABOUT_H
-#include <QtGui/QDialog>
+#include <QDialog>
 
 class About: public QDialog
 {

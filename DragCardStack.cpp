@@ -19,10 +19,10 @@
 #include "DragCardStack.h"
 #include "CardStack.h"
 
-#include <QtGui/QCursor>
-#include <QtGui/QGraphicsScene>
-#include <QtGui/QPixmap>
-#include <QtGui/QGraphicsSceneMouseEvent>
+#include <QCursor>
+#include <QGraphicsScene>
+#include <QPixmap>
+#include <QGraphicsSceneMouseEvent>
 
 //////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////

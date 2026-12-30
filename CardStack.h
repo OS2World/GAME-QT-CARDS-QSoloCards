@@ -20,7 +20,7 @@
 #define CARDSTACK_H
 
 #include <QtCore/QObject>
-#include <QtGui/QGraphicsPixmapItem>
+#include <QGraphicsPixmapItem>
 
 #include "CardMoveRecord.h"
 

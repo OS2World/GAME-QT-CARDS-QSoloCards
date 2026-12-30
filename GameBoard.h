@@ -19,12 +19,12 @@
 #ifndef GAMEBOARD_H
 #define GAMEBOARD_H
 
-#include <QtGui/QGraphicsView>
+#include <QGraphicsView>
 #include <QtCore/QString>
-#include <QtGui/QPixmap>
-#include <QtGui/QMenu>
+#include <QPixmap>
+#include <QMenu>
 #include <QtCore/QSettings>
-#include <QtGui/QGraphicsScene>
+#include <QGraphicsScene>
 
 #include <stack>
 
